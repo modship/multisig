@@ -141,14 +141,14 @@ export function execute(bs: StaticArray<u8>): void {
 
   assert(
     SafeMath.add(tx.timestamp, bytesToU64(Storage.get(DELAY))) <=
-      Context.timestamp(),
+    Context.timestamp(),
     'delay not passed',
   );
 
   tx.executed = true;
   TRANSACTIONS.set(txId, tx);
 
-  if (!isAddressEoa(tx.to.toString())) {
+  if (!isAddressEoa(tx.to.toString()) && tx.method.length > 0) {
     call(tx.to, tx.method, new Args(tx.data), tx.value);
   } else {
     transferCoins(tx.to, tx.value);
